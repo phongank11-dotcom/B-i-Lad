@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADIDAS STORE - Thời trang nam nữ hiện đại">
+  <title>PHONG ADIDAS STORE | Thể thao và phong cách</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">MIỄN PHÍ VẬN CHUYỂN CHO ĐƠN HÀNG TỪ 500.000Đ</div>
+  <header class="header">
+    <a class="logo" href="#home">ADIDAS<span>STORE</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a>
+      <a href="#about">Giới thiệu</a><a href="#contact">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="favoriteToggle" aria-label="Yêu thích">♡ <span id="favoriteCount">0</span></button>
+      <button class="icon-btn cart-open" id="cartOpen" aria-label="Giỏ hàng">🛍 <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuToggle" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-slide active" style="background-image:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85')">
+        <div class="hero-content"><p class="eyebrow">ADIDAS SPORTSWEAR</p><h1>Phong cách là<br><em>chính bạn</em></h1><p>Khám phá giày và trang phục thể thao dành cho phong cách năng động.</p><a class="primary-btn" href="#products">MUA SẮM NGAY</a></div>
+      </div>
+      <div class="hero-slide" style="background-image:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1800&q=85')">
+        <div class="hero-content"><p class="eyebrow">EVERYDAY STYLE</p><h1>Tự tin trong<br><em>mọi khoảnh khắc</em></h1><p>Đơn giản, tinh tế và luôn hợp xu hướng.</p><a class="primary-btn" href="#products">KHÁM PHÁ NGAY</a></div>
+      </div>
+      <div class="hero-slide" style="background-image:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85')">
+        <div class="hero-content"><p class="eyebrow">SPECIAL OFFER</p><h1>Ưu đãi lên đến<br><em>50% OFF</em></h1><p>Làm mới tủ đồ với những mức giá hấp dẫn.</p><a class="primary-btn" href="#sale">XEM ƯU ĐÃI</a></div>
+      </div>
+      <button class="slider-arrow prev" id="prevSlide" aria-label="Ảnh trước">‹</button>
+      <button class="slider-arrow next" id="nextSlide" aria-label="Ảnh tiếp">›</button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <section class="benefits">
+      <div><b>🚚 Giao hàng toàn quốc</b><small>Nhanh chóng và tiện lợi</small></div>
+      <div><b>↩ Đổi trả dễ dàng</b><small>Trong vòng 7 ngày</small></div>
+      <div><b>✓ Sản phẩm chất lượng</b><small>Kiểm tra trước khi nhận</small></div>
+      <div><b>☎ Hỗ trợ khách hàng</b><small>Luôn sẵn sàng tư vấn</small></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading"><p class="eyebrow">ADIDAS STORE STORE</p><h2>SẢN PHẨM CỦA CHÚNG TÔI</h2><p>Chọn phong cách phù hợp với cá tính của bạn.</p></div>
+      <div class="toolbar">
+        <div class="categories" id="categoryButtons">
+          <button class="category-btn active" data-category="all">Tất cả</button>
+          <button class="category-btn" data-category="Áo">Áo</button>
+          <button class="category-btn" data-category="Giày">Giày</button>
+          <button class="category-btn" data-category="Quần">Quần</button>
+          <button class="category-btn" data-category="Phụ kiện">Phụ kiện</button>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+          <select id="sortSelect" aria-label="Sắp xếp sản phẩm">
+            <option value="default">Sắp xếp mặc định</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option><option value="name">Tên A - Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-group"><div class="group-title"><h3>SẢN PHẨM MỚI</h3><span>NEW ARRIVALS</span></div><div class="product-grid" id="newProducts"></div></div>
+      <div class="product-group"><div class="group-title"><h3>SẢN PHẨM HOT</h3><span>BEST SELLERS</span></div><div class="product-grid" id="hotProducts"></div></div>
+      <div class="product-group" id="sale"><div class="group-title"><h3>ĐANG KHUYẾN MÃI</h3><span>SALE UP TO 50%</span></div><div class="sale-countdown">FLASH SALE KẾT THÚC SAU: <strong id="countdown">00:00:00</strong></div><div class="product-grid" id="saleProducts"></div></div>
+      <div class="product-group"><div class="group-title"><h3>TẤT CẢ SẢN PHẨM</h3><span>EXPLORE MORE</span></div><div class="product-grid" id="allProducts"></div><p class="empty-state hidden" id="noProducts">Không tìm thấy sản phẩm phù hợp.</p></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-image"></div><div class="about-text"><p class="eyebrow">OUR STORY</p><h2>ADIDAS STORE<br>THỂ THAO CỦA BẠN</h2><p>ADIDAS STORE hướng đến những sản phẩm thời trang trẻ trung, hiện đại và dễ ứng dụng trong cuộc sống hằng ngày. Chúng tôi mong muốn giúp mỗi khách hàng tự tin thể hiện cá tính qua cách ăn mặc của riêng mình.</p><p>Trang web giúp người dùng khám phá sản phẩm, tìm kiếm, lọc danh mục, xem chi tiết và quản lý giỏ hàng.</p><a href="#products" class="dark-btn">KHÁM PHÁ SẢN PHẨM</a></div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div class="section-heading"><p class="eyebrow">GET IN TOUCH</p><h2>LIÊN HỆ VỚI CHÚNG TÔI</h2><p>Để lại thông tin, ADIDAS STORE sẽ liên hệ tư vấn cho bạn.</p></div>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-row"><label>Họ và tên<input id="customerName" type="text" placeholder="Nhập họ và tên"></label><label>Email<input id="customerEmail" type="email" placeholder="example@email.com"></label></div>
+        <label>Số điện thoại<input id="customerPhone" type="tel" placeholder="Nhập số điện thoại"></label>
+        <label>Nội dung<textarea id="customerMessage" rows="4" placeholder="Bạn cần chúng tôi hỗ trợ điều gì?"></textarea></label>
+        <p class="form-message" id="formMessage" role="status"></p><button class="primary-btn" type="submit">GỬI LIÊN HỆ</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><div><a class="logo light" href="#home">ADIDAS<span>STORE</span></a><p>Thể thao và phong cách – Tự tin thể hiện cá tính.</p></div><div><h4>THÔNG TIN</h4><a href="#about">Về chúng tôi</a><a href="#contact">Liên hệ</a></div><div><h4>CHÍNH SÁCH</h4><p>Giao hàng toàn quốc</p><p>Đổi trả trong 7 ngày</p></div><div><h4>KẾT NỐI</h4><p>Hotline: 0123 456 789</p><p>Email: support@adidasstore-demo.vn</p></div><small class="copyright">© 2026 ADIDAS STORE. Website mô phỏng phục vụ bài Assignment JavaScript.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer-head"><h3>GIỎ HÀNG CỦA BẠN</h3><button id="cartClose" class="close-btn">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="total-line"><span>Tổng cộng</span><strong id="cartTotal">0₫</strong></div><button class="primary-btn checkout-btn" id="checkoutBtn">ĐẶT HÀNG</button><small>Đơn hàng sẽ được xác nhận qua thông tin liên hệ.</small></div>
+  </aside>
+
+  <div class="modal hidden" id="productModal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
