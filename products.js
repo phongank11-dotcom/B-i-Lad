@@ -1,0 +1,15 @@
+// Dữ liệu sản phẩm: mảng các object
+const products = [
+ {id:1,name:"Áo thun basic cotton",category:"Áo",price:189000,oldPrice:0,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",group:"new",tag:"NEW",description:"Áo thun cotton mềm mại, thoáng mát, dễ phối đồ."},
+ {id:2,name:"Áo sơ mi linen",category:"Áo",price:329000,oldPrice:0,image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",group:"new",tag:"NEW",description:"Thiết kế thanh lịch, chất liệu linen nhẹ và thoáng."},
+ {id:3,name:"Quần jean ống suông",category:"Quần",price:459000,oldPrice:0,image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80",group:"new",tag:"NEW",description:"Quần jean phom suông trẻ trung, dễ kết hợp."},
+ {id:4,name:"Túi đeo vai mini",category:"Phụ kiện",price:279000,oldPrice:0,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",group:"new",tag:"NEW",description:"Túi nhỏ gọn, phù hợp đi học và đi chơi."},
+ {id:5,name:"Áo khoác denim",category:"Áo",price:599000,oldPrice:0,image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80",group:"hot",tag:"HOT",description:"Áo khoác denim cá tính, chất vải bền đẹp."},
+ {id:6,name:"Quần kaki classic",category:"Quần",price:389000,oldPrice:0,image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80",group:"hot",tag:"HOT",description:"Quần kaki dáng gọn, phù hợp nhiều hoàn cảnh."},
+ {id:7,name:"Váy midi thanh lịch",category:"Váy",price:529000,oldPrice:0,image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",group:"hot",tag:"HOT",description:"Váy midi nhẹ nhàng với kiểu dáng nữ tính."},
+ {id:8,name:"Kính mát thời trang",category:"Phụ kiện",price:249000,oldPrice:0,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80",group:"hot",tag:"HOT",description:"Phụ kiện hoàn thiện phong cách hằng ngày."},
+ {id:9,name:"Áo polo premium",category:"Áo",price:249000,oldPrice:359000,image:"https://images.unsplash.com/photo-1625910513413-5fc45e7d4c20?auto=format&fit=crop&w=800&q=80",group:"sale",tag:"-31%",description:"Áo polo chất liệu mềm, thiết kế tối giản."},
+ {id:10,name:"Quần short năng động",category:"Quần",price:199000,oldPrice:299000,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=800&q=80",group:"sale",tag:"-33%",description:"Quần short thoải mái cho hoạt động thường ngày."},
+ {id:11,name:"Chân váy chữ A",category:"Váy",price:229000,oldPrice:399000,image:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80",group:"sale",tag:"-43%",description:"Chân váy chữ A dễ phối cùng áo thun hoặc sơ mi."},
+ {id:12,name:"Thắt lưng da tối giản",category:"Phụ kiện",price:159000,oldPrice:259000,image:"https://images.unsplash.com/photo-1624222247344-550fb8d3f9c0?auto=format&fit=crop&w=800&q=80",group:"sale",tag:"-39%",description:"Thắt lưng kiểu dáng cổ điển, tinh tế."}
+];
