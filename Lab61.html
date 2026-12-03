@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAB 06 - JavaScript</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #222;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    background: #243b64;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 9px #00000012;
+}
+
+h2 {
+    color: #243b64;
+    margin-bottom: 15px;
+}
+
+button {
+    border: 0;
+    border-radius: 5px;
+    padding: 9px 14px;
+    cursor: pointer;
+    color: white;
+    background: #2879c7;
+    margin: 4px 2px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.btn-green {
+    background: #48a868;
+}
+
+.btn-red {
+    background: #d9534f;
+}
+
+.btn-orange {
+    background: #ed9b32;
+}
+
+/* BÀI 2 */
+.countdown {
+    background: linear-gradient(135deg, #a90000, #f04420);
+    color: white;
+    text-align: center;
+    padding: 28px 12px;
+    border-radius: 10px;
+}
+
+.countdown h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.time-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.time-box {
+    background: #202020;
+    border: 3px solid #f7c94b;
+    border-radius: 8px;
+    width: 105px;
+    padding: 12px 5px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 35px;
+}
+
+.time-box span {
+    font-size: 13px;
+    color: #ffdf79;
+}
+
+/* BÀI 3 */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.product {
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 6px #00000010;
+}
+
+.product img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #eee;
+}
+
+.product h3 {
+    margin: 10px 0 5px;
+}
+
+.price {
+    color: #c0392b;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* BÀI 4 */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 9px;
+    text-align: center;
+}
+
+th {
+    background: #edf0f3;
+}
+
+.quantity-btn {
+    padding: 5px 10px;
+}
+
+.total {
+    text-align: right;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 18px 4px;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+/* BÀI 5 */
+.json-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.json-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background: #fafafa;
+}
+
+.json-card h3 {
+    color: #243b64;
+    margin-bottom: 8px;
+}
+
+.json-card p {
+    margin: 5px 0;
+}
+
+/* BÀI 6 */
+pre {
+    background: #202733;
+    color: #e9f1ff;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 10px;
+}
+
+@media (max-width: 750px) {
+    .products,
+    .json-list {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>LAB 06</h1>
+    <p>LẬP TRÌNH CƠ SỞ VỚI JAVASCRIPT</p>
+</header>
+
+
+<!-- =========================
+     BÀI 1
+========================= -->
+
+<section>
+
+    <h2>Bài 1: Thông tin sinh viên</h2>
+
+    <p>
+        Nhấn nút bên dưới để mở cửa sổ thông tin
+        sinh viên.
+    </p>
+
+    <button onclick="openStudentInfo()">
+        Xem thông tin sinh viên
+    </button>
+
+</section>
+
+
+<!-- =========================
+     BÀI 2
+========================= -->
+
+<section>
+
+    <h2>Bài 2: Countdown khuyến mãi</h2>
+
+    <div class="countdown">
+
+        <h3>BIG SALE - ENDS IN</h3>
+
+        <div class="time-list">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>NGÀY</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>GIỜ</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>PHÚT</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>GIÂY</span>
+            </div>
+
+        </div>
+
+        <p id="countdownMessage" style="margin-top:15px;">
+            Nhanh tay mua sắm!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BÀI 3
+========================= -->
+
+<section>
+
+    <h2>Bài 3: Danh sách sản phẩm</h2>
+
+    <p>Danh sách sản phẩm cà phê:</p>
+
+    <div class="products" id="productList"></div>
+
+</section>
+
+
+<!-- =========================
+     BÀI 4
+========================= -->
+
+<section>
+
+    <h2>Bài 4: Giỏ hàng của bạn</h2>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Hành động</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="cartList"></tbody>
+
+        </table>
+
+    </div>
+
+    <p class="total" id="totalPrice">
+        Tổng tiền: 0đ
+    </p>
+
+    <div style="text-align:right;">
+
+        <button class="btn-orange" onclick="checkout()">
+            Thanh toán
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BÀI 5
+========================= -->
+
+<section>
+
+    <h2>Bài 5: Danh sách sinh viên từ Lab 4</h2>
+
+    <p style="margin-bottom:14px;">
+        Hiển thị danh sách sinh viên bằng DOM
+        dựa trên mảng students của Lab 4.
+    </p>
+
+    <div class="json-list" id="jsonList"></div>
+
+</section>
+
+
+<!-- =========================
+     BÀI 6
+========================= -->
+
+<section>
+
+    <h2>Bài 6: Mô tả nghiệp vụ và tạo class/model</h2>
+
+    <h3>Chủ đề: Quản lý thư viện</h3>
+
+    <p>
+        Hệ thống quản lý thư viện dùng để lưu thông tin sách,
+        độc giả và việc mượn/trả sách.
+
+        Nhân viên có thể thêm sách, cập nhật thông tin sách,
+        lập phiếu mượn, ghi nhận ngày trả và kiểm tra tình trạng sách.
+    </p>
+
+    <h3 style="margin-top:14px;">Các class/model</h3>
+
+    <ul style="margin:8px 0 0 20px;">
+
+        <li>
+            Book: Lưu thông tin sách.
+        </li>
+
+        <li>
+            Member: Lưu thông tin độc giả.
+        </li>
+
+        <li>
+            Loan: Lưu thông tin mượn và trả sách.
+        </li>
+
+    </ul>
+
+    <h3 style="margin-top:15px;">Code JavaScript</h3>
+
+    <pre><code>
+class Book {
+    constructor(id, name, author, category, quantity) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+        this.category = category;
+        this.quantity = quantity;
+    }
+}
+
+class Member {
+    constructor(id, fullName, phone) {
+        this.id = id;
+        this.fullName = fullName;
+        this.phone = phone;
+    }
+}
+
+class Loan {
+    constructor(id, member, book, borrowDate, returnDate) {
+        this.id = id;
+        this.member = member;
+        this.book = book;
+        this.borrowDate = borrowDate;
+        this.returnDate = returnDate;
+    }
+}
+    </code></pre>
+
+</section>
+
+
+<footer>
+    Hoàn thành Lab 06 - JavaScript
+</footer>
+
+</div>
+
+
+<script>
+
+/* =================================
+   BÀI 1: BOM - WINDOW.OPEN
+================================= */
+
+function openStudentInfo() {
+
+    const width = 600;
+    const height = 400;
+
+    // Tính vị trí giữa màn hình
+    const left = (screen.width - width) / 2;
+    const top = (screen.height - height) / 2;
+
+    // Mở cửa sổ mới
+    const studentWindow = window.open(
+        "",
+        "StudentInfo",
+        `width=${width},height=${height},top=${top},left=${left}`
+    );
+
+    if (!studentWindow) {
+
+        alert("Trình duyệt đang chặn cửa sổ bật lên!");
+
+        return;
+
+    }
+
+    // Nội dung hiển thị
+    studentWindow.document.write(`
+
+        <!DOCTYPE html>
+        <html lang="vi">
+
+        <head>
+
+            <meta charset="UTF-8">
+
+            <title>Thông tin sinh viên</title>
+
+            <style>
+
+                body {
+                    font-family: Arial;
+                    background: #f1f5fb;
+                    padding: 25px;
+                }
+
+                .card {
+                    background: white;
+                    border: 2px solid #243b64;
+                    border-radius: 12px;
+                    padding: 25px;
+                    height: 285px;
+                }
+
+                h2 {
+                    text-align: center;
+                    color: #243b64;
+                }
+
+                p {
+                    font-size: 17px;
+                    margin: 17px 0;
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <div class="card">
+
+                <h2>THÔNG TIN SINH VIÊN</h2>
+
+                <p>
+                    <b>MSSV:</b> PH70443
+                </p>
+
+                <p>
+                    <b>Họ và tên:</b> Tẩn Hồng Phong
+                </p>
+                    <b>Ngành học:</b> Lập Trình WEB
+                </p>
+
+                <p>
+                    <b>Lớp học:</b> WEB1014
+                </p>
+
+                <p>
+                    <b>Trường:</b> Cao đẳng FPT Polytechnic
+                </p>
+
+            </div>
+
+        </body>
+
+        </html>
+
+    `);
+
+    studentWindow.document.close();
+
+}
+
+
+/* =================================
+   BÀI 2: COUNTDOWN
+================================= */
+
+// Thời gian kết thúc sau 2 ngày
+const endTime = new Date().getTime()
+    + 2 * 24 * 60 * 60 * 1000;
+
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+
+    const distance = endTime - now;
+
+    if (distance <= 0) {
+
+        document.getElementById("days").innerText = "00";
+
+        document.getElementById("hours").innerText = "00";
+
+        document.getElementById("minutes").innerText = "00";
+
+        document.getElementById("seconds").innerText = "00";
+
+        document.getElementById("countdownMessage").innerText =
+            "Chương trình khuyến mãi đã kết thúc!";
+
+        return;
+
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* =================================
+   BÀI 3: MẢNG PRODUCTS + DOM
+================================= */
+
+// Mảng sản phẩm
+const products = [
+
+    {
+        id: 1,
+        name: "Cà phê Arabica",
+        price: 120000,
+        imgUrl: "https://cdn.tgdd.vn/2023/10/CookRecipe/CookTipsNote/ca-phe-arabica-la-gi-ca-phe-robusta-la-gi-phan-biet-arabica-tipsnote-800x550-1.jpg"
+    },
+
+    {
+        id: 2,
+        name: "Cà phê Robusta",
+        price: 90000,
+        imgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs6x0s95tsdUPvZl74UKm-wVywU2Dt3yeUpTElXDdipjMxi_TSvUpQrjg&s=10"
+    },
+
+    {
+        id: 3,
+        name: "Cà phê xanh",
+        price: 180000,
+        imgUrl: "https://cdn.tgdd.vn/2021/01/content/Ca-phe-xanh-la-gi-dung-ca-phe-xanh-giam-can-tot-khong-1-800x516.jpg"
+    }
+
+];
+
+
+// Hàm định dạng tiền
+function formatMoney(number) {
+
+    return number.toLocaleString("vi-VN") + "đ";
+
+}
+
+
+// Hàm hiển thị sản phẩm
+function renderProducts() {
+
+    const productList =
+        document.getElementById("productList");
+
+    let html = "";
+
+    products.forEach(function(product) {
+
+        html += `
+
+            <div class="product">
+
+                <img src="${product.imgUrl}"
+                     alt="${product.name}"
+                     onerror="this.style.display='none'">
+
+                <h3>${product.name}</h3>
+
+                <p class="price">
+                    ${formatMoney(product.price)}
+                </p>
+
+                <button class="btn-green"
+                    onclick="addToCart(${product.id})">
+
+                    Thêm giỏ hàng
+
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+    productList.innerHTML = html;
+
+}
+
+
+/* =================================
+   BÀI 4: GIỎ HÀNG
+================================= */
+
+// Mảng giỏ hàng ban đầu
+let cart = [
+
+    {
+        id: 3,
+        name: "Cà phê xanh",
+        price: 180000,
+        quantity: 1
+    },
+
+    {
+        id: 1,
+        name: "Cà phê Arabica",
+        price: 120000,
+        quantity: 2
+    }
+
+];
+
+
+// Thêm sản phẩm vào giỏ hàng
+function addToCart(id) {
+
+    const product = products.find(function(item) {
+
+        return item.id === id;
+
+    });
+
+    const cartItem = cart.find(function(item) {
+
+        return item.id === id;
+
+    });
+
+    if (cartItem) {
+
+        cartItem.quantity++;
+
+    } else {
+
+        cart.push({
+
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: 1
+
+        });
+
+    }
+
+    renderCart();
+
+}
+
+
+// Tăng số lượng
+function increaseQuantity(id) {
+
+    const item = cart.find(function(product) {
+
+        return product.id === id;
+
+    });
+
+    if (item) {
+
+        item.quantity++;
+
+    }
+
+    renderCart();
+
+}
+
+
+// Giảm số lượng
+function decreaseQuantity(id) {
+
+    const item = cart.find(function(product) {
+
+        return product.id === id;
+
+    });
+
+    if (item) {
+
+        item.quantity--;
+
+        if (item.quantity <= 0) {
+
+            cart = cart.filter(function(product) {
+
+                return product.id !== id;
+
+            });
+
+        }
+
+    }
+
+    renderCart();
+
+}
+
+
+// Xóa sản phẩm
+function removeFromCart(id) {
+
+    cart = cart.filter(function(item) {
+
+        return item.id !== id;
+
+    });
+
+    renderCart();
+
+}
+
+
+// Hiển thị giỏ hàng
+function renderCart() {
+
+    const cartList =
+        document.getElementById("cartList");
+
+    let html = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        cartList.innerHTML = `
+
+            <tr>
+
+                <td colspan="5" class="empty">
+                    Giỏ hàng đang trống.
+                </td>
+
+            </tr>
+
+        `;
+
+    } else {
+
+        cart.forEach(function(item) {
+
+            const subtotal = item.price * item.quantity;
+
+            total += subtotal;
+
+            html += `
+
+                <tr>
+
+                    <td>${item.name}</td>
+
+                    <td>${formatMoney(item.price)}</td>
+
+                    <td>
+
+                        <button class="btn-red quantity-btn"
+                            onclick="decreaseQuantity(${item.id})">
+                            -
+                        </button>
+
+                        ${item.quantity}
+
+                        <button class="btn-green quantity-btn"
+                            onclick="increaseQuantity(${item.id})">
+                            +
+                        </button>
+
+                    </td>
+
+                    <td>${formatMoney(subtotal)}</td>
+
+                    <td>
+
+                        <button class="btn-red"
+                            onclick="removeFromCart(${item.id})">
+                            Xóa
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        });
+
+        cartList.innerHTML = html;
+
+    }
+
+    document.getElementById("totalPrice").innerText =
+        "Tổng tiền: " + formatMoney(total);
+
+}
+
+
+// Thanh toán
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Giỏ hàng đang trống!");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    cart.forEach(function(item) {
+
+        total += item.price * item.quantity;
+
+    });
+
+    alert(
+        "Thanh toán thành công!\nTổng tiền: "
+        + formatMoney(total)
+    );
+
+    cart = [];
+
+    renderCart();
+
+}
+
+
+/* =================================
+   BÀI 5: MẢNG STUDENTS TỪ LAB 4
+================================= */
+
+// Mảng sinh viên lấy từ Bài 3 - Lab 4
+const students = [
+
+    { name: "Ngô Ngọc An", score: 8.2 },
+
+    { name: "Ngô Thanh Bình", score: 7.5 },
+
+    { name: "Ngô Quỳnh Chi", score: 9.1 },
+
+    { name: "Nguyễn Văn Duy", score: 6.8 },
+
+    { name: "Đinh Thị Hồng Hà", score: 8.7 },
+
+    { name: "Trần Long Khánh", score: 5.9 },
+
+    { name: "Trần Lan Hương", score: 7.8 },
+
+    { name: "Lý Gia Minh", score: 9.4 },
+
+    { name: "Ninh Thùy Ngọc", score: 6.5 },
+
+    { name: ":Lê Anh Quân", score: 8.0 }
+
+];
+
+
+// Hàm hiển thị danh sách sinh viên
+function renderJSON() {
+
+    const jsonList =
+        document.getElementById("jsonList");
+
+    let html = "";
+
+    students.forEach(function(student, index) {
+
+        html += `
+
+            <div class="json-card">
+
+                <h3>Sinh viên ${index + 1}</h3>
+
+                <p>
+                    <b>Họ tên:</b> ${student.name}
+                </p>
+
+                <p>
+                    <b>Điểm:</b> ${student.score.toFixed(1)}
+                </p>
+
+            </div>
+
+        `;
+
+    });
+
+    jsonList.innerHTML = html;
+
+}
+
+
+/* =================================
+   GỌI CÁC HÀM HIỂN THỊ
+================================= */
+
+renderProducts();
+
+renderCart();
+
+renderJSON();
+
+</script>
+
+</body>
+</html>
