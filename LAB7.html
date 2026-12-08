@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 07 - JavaScript</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.section h2 {
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 12px;
+}
+
+/* BÀI 1 */
+#thongBao {
+    display: none;
+    background: #d4edda;
+    color: #155724;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* BÀI 2 */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #c90000;
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+.time-box {
+    background: #222;
+    width: 110px;
+    padding: 20px 10px;
+    border: 3px solid #ffc107;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.time-box span {
+    display: block;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.time-box p {
+    margin-top: 10px;
+    color: #ffc107;
+}
+
+/* BÀI 3 */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+    animation: hienThi 0.6s ease;
+}
+
+@keyframes hienThi {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px #bbb;
+}
+
+.product img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product h3 {
+    margin: 15px 0 8px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.heart {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+}
+
+.heart.active {
+    color: red;
+}
+
+.btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #27832c;
+}
+
+/* BÀI 4 */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 15px 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.cart-table th {
+    background: #eee;
+}
+
+.quantity button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+
+.minus {
+    background: #dc3545;
+}
+
+.plus {
+    background: #28a745;
+}
+
+.delete {
+    background: #999;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.checkout {
+    display: block;
+    margin: 20px 0 0 auto;
+    padding: 12px 20px;
+    background: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* BÀI 5 */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: none;
+    z-index: 1000;
+}
+
+/* BÀI 6 */
+.checkout-form {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 8px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.checkout-form button {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 15px;
+    background: #2365a0;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .section {
+        padding: 12px;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 7px 3px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>LAB 07 - LẬP TRÌNH JAVASCRIPT</h1>
+
+<!-- BÀI 1 -->
+<div class="section">
+
+    <h2>BÀI 1: HIỂN THỊ VÀ ẨN THÔNG BÁO</h2>
+
+    <div id="thongBao">
+        Chào mừng đến với website của chúng tôi!
+    </div>
+
+</div>
+
+<!-- BÀI 2 -->
+<div class="section">
+
+    <h2>BÀI 2: COUNTDOWN KHUYẾN MÃI</h2>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">02</span>
+            <p>DAYS</p>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">20</span>
+            <p>HOURS</p>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">15</span>
+            <p>MINUTES</p>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">27</span>
+            <p>SECONDS</p>
+        </div>
+
+    </div>
+
+    <p id="hetGio" style="text-align:center;margin-top:15px;"></p>
+
+</div>
+
+<!-- BÀI 3 -->
+<div class="section">
+
+    <h2>BÀI 3: DANH SÁCH SẢN PHẨM</h2>
+
+    <div class="product-list" id="productList">
+
+    </div>
+
+</div>
+
+<!-- BÀI 4 -->
+<div class="section">
+
+    <h2>BÀI 4: GIỎ HÀNG CỦA BẠN</h2>
+
+    <table class="cart-table">
+
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody id="cartBody">
+
+        </tbody>
+
+    </table>
+
+    <div class="total">
+        Tổng tiền: <span id="tongTien">0</span>đ
+    </div>
+
+    <button class="checkout" onclick="moThanhToan()">
+        Thanh toán
+    </button>
+
+    <div class="checkout-form" id="checkoutForm">
+
+        <h3>Thông tin thanh toán</h3>
+
+        <input type="text" id="tenKhachHang"
+            placeholder="Nhập họ và tên">
+
+        <input type="tel" id="soDienThoai"
+            placeholder="Nhập số điện thoại">
+
+        <textarea id="diaChi"
+            placeholder="Nhập địa chỉ giao hàng"></textarea>
+
+        <button onclick="xacNhanThanhToan()">
+            Xác nhận thanh toán
+        </button>
+
+    </div>
+
+</div>
+
+<!-- BÀI 5 -->
+<div class="section">
+
+    <h2>BÀI 5: HIỆU ỨNG WEBSITE</h2>
+
+    <ul style="line-height:2;margin-left:25px;">
+
+        <li>Hiệu ứng di chuột vào sản phẩm.</li>
+        <li>Hiệu ứng xuất hiện sản phẩm.</li>
+        <li>Thông báo khi thêm sản phẩm vào giỏ hàng.</li>
+        <li>Đổi màu biểu tượng trái tim.</li>
+        <li>Nút quay lại đầu trang.</li>
+
+    </ul>
+
+</div>
+
+<!-- BÀI 6 -->
+<div class="section">
+
+    <h2>BÀI 6: CẢI THIỆN TRẢI NGHIỆM NGƯỜI DÙNG</h2>
+
+    <ul style="line-height:2;margin-left:25px;">
+
+        <li>Giao diện dễ sử dụng.</li>
+        <li>Thông báo khi thêm sản phẩm.</li>
+        <li>Tự động tính tổng tiền.</li>
+        <li>Kiểm tra thông tin thanh toán.</li>
+        <li>Thông báo khi thanh toán thành công.</li>
+        <li>Cho phép tăng, giảm và xóa sản phẩm.</li>
+
+    </ul>
+
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<button id="backToTop" onclick="lenDauTrang()">↑</button>
+
+
+<script>
+
+// ======================================
+// BÀI 1: HIỂN THỊ VÀ ẨN THÔNG BÁO
+// ======================================
+
+const thongBao = document.getElementById("thongBao");
+
+// Sau 2 giây hiển thị
+setTimeout(function() {
+
+    thongBao.style.display = "block";
+
+}, 2000);
+
+// Sau 7 giây kể từ khi mở trang thì ẩn
+setTimeout(function() {
+
+    thongBao.style.display = "none";
+
+}, 7000);
+
+
+// ======================================
+// BÀI 2: COUNTDOWN SỬ DỤNG setInterval()
+// ======================================
+
+// Thời gian ban đầu
+let thoiGianConLai = 2 * 86400
+                    + 20 * 3600
+                    + 15 * 60
+                    + 27;
+
+function demNguoc() {
+
+    let ngay = Math.floor(thoiGianConLai / 86400);
+
+    let gio = Math.floor(
+        (thoiGianConLai % 86400) / 3600
+    );
+
+    let phut = Math.floor(
+        (thoiGianConLai % 3600) / 60
+    );
+
+    let giay = thoiGianConLai % 60;
+
+    document.getElementById("days").innerText =
+        String(ngay).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(gio).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(phut).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(giay).padStart(2, "0");
+
+    if (thoiGianConLai <= 0) {
+
+        clearInterval(dongHo);
+
+        document.getElementById("hetGio").innerText =
+            "Chương trình khuyến mãi đã kết thúc!";
+
+        return;
+    }
+
+    thoiGianConLai--;
+
+}
+
+demNguoc();
+
+let dongHo = setInterval(demNguoc, 1000);
+
+
+// ======================================
+// BÀI 3: MẢNG SẢN PHẨM VÀ ICON TRÁI TIM
+// ======================================
+
+// Mảng sản phẩm kế thừa từ Lab 06
+
+const products = [
+
+    {
+        name: "Cà phê Arabica",
+        price: 120000,
+        imgUrl: "https://cdn.tgdd.vn/2023/10/CookRecipe/CookTipsNote/ca-phe-arabica-la-gi-ca-phe-robusta-la-gi-phan-biet-arabica-tipsnote-800x550-1.jpg"
+    },
+
+    {
+        name: "Cà phê Robusta",
+        price: 90000,
+        imgUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs6x0s95tsdUPvZl74UKm-wVywU2Dt3yeUpTElXDdipjMxi_TSvUpQrjg&s=10"
+
+    },
+       
+   
+    {
+        name: "Cà phê xanh",
+        price: 180000,
+        imgUrl: "https://cdn.tgdd.vn/2021/01/content/Ca-phe-xanh-la-gi-dung-ca-phe-xanh-giam-can-tot-khong-1-800x516.jpg"
+    }
+
+];
+
+// Hiển thị sản phẩm bằng DOM
+function hienThiSanPham() {
+
+    let html = "";
+
+    products.forEach(function(product, index) {
+
+        html += `
+
+            <div class="product">
+
+                <button class="heart"
+                    onclick="yeuThich(this)">
+                    ♡
+                </button>
+
+                <img src="${product.imgUrl}"
+                    alt="${product.name}">
+
+                <h3>${product.name}</h3>
+
+                <p class="price">
+                    ${product.price.toLocaleString("vi-VN")}đ
+                </p>
+
+                <button class="btn"
+                    onclick="themGioHang(${index})">
+                    Thêm giỏ hàng
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("productList").innerHTML = html;
+
+}
+
+// Đổi màu trái tim khi click
+function yeuThich(button) {
+
+    button.classList.toggle("active");
+
+    if (button.classList.contains("active")) {
+
+        button.innerHTML = "♥";
+
+    } else {
+
+        button.innerHTML = "♡";
+
+    }
+
+}
+
+
+// ======================================
+// BÀI 4: QUẢN LÝ GIỎ HÀNG
+// ======================================
+
+// Mảng cart kế thừa dữ liệu Lab 06
+
+let cart = [
+
+    {
+        name: "Cà phê xanh",
+        price: 180000,
+        quantity: 1
+    },
+
+    {
+        name: "Cà phê Arabica",
+        price: 120000,
+        quantity: 2
+    }
+
+];
+
+// Hiển thị giỏ hàng
+function hienThiGioHang() {
+
+    let html = "";
+
+    let tongTien = 0;
+
+    cart.forEach(function(item, index) {
+
+        let thanhTien = item.price * item.quantity;
+
+        tongTien += thanhTien;
+
+        html += `
+
+            <tr>
+
+                <td>${item.name}</td>
+
+                <td>
+                    ${item.price.toLocaleString("vi-VN")}đ
+                </td>
+
+                <td class="quantity">
+
+                    <button class="minus"
+                        onclick="thayDoiSoLuong(${index}, -1)">
+                        -
+                    </button>
+
+                    ${item.quantity}
+
+                    <button class="plus"
+                        onclick="thayDoiSoLuong(${index}, 1)">
+                        +
+                    </button>
+
+                </td>
+
+                <td>
+                    ${thanhTien.toLocaleString("vi-VN")}đ
+                </td>
+
+                <td>
+
+                    <button class="delete"
+                        onclick="xoaSanPham(${index})">
+                        Xóa
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+    document.getElementById("cartBody").innerHTML = html;
+
+    document.getElementById("tongTien").innerText =
+        tongTien.toLocaleString("vi-VN");
+
+}
+
+
+// Thêm sản phẩm vào giỏ hàng
+function themGioHang(index) {
+
+    let product = products[index];
+
+    // Kiểm tra sản phẩm đã có trong giỏ hàng chưa
+    let sanPhamTonTai = cart.find(function(item) {
+
+        return item.name === product.name;
+
+    });
+
+    if (sanPhamTonTai) {
+
+        sanPhamTonTai.quantity++;
+
+    } else {
+
+        cart.push({
+
+            name: product.name,
+
+            price: product.price,
+
+            quantity: 1
+
+        });
+
+    }
+
+    hienThiGioHang();
+
+    hienThiThongBao("Đã thêm sản phẩm vào giỏ hàng!");
+
+}
+
+
+// Tăng hoặc giảm số lượng
+function thayDoiSoLuong(index, value) {
+
+    cart[index].quantity += value;
+
+    // Không cho số lượng nhỏ hơn 1
+    if (cart[index].quantity < 1) {
+
+        cart[index].quantity = 1;
+
+    }
+
+    hienThiGioHang();
+
+}
+
+
+// Xóa sản phẩm khỏi mảng cart
+function xoaSanPham(index) {
+
+    cart.splice(index, 1);
+
+    hienThiGioHang();
+
+    hienThiThongBao("Đã xóa sản phẩm khỏi giỏ hàng!");
+
+}
+
+
+// ======================================
+// BÀI 5: HIỆU ỨNG WEBSITE
+// ======================================
+
+// Hiển thị thông báo
+function hienThiThongBao(noiDung) {
+
+    let toast = document.getElementById("toast");
+
+    toast.innerText = noiDung;
+
+    toast.style.display = "block";
+
+    setTimeout(function() {
+
+        toast.style.display = "none";
+
+    }, 2500);
+
+}
+
+
+// Nút quay lại đầu trang
+window.onscroll = function() {
+
+    let nut = document.getElementById("backToTop");
+
+    if (document.documentElement.scrollTop > 200) {
+
+        nut.style.display = "block";
+
+    } else {
+
+        nut.style.display = "none";
+
+    }
+
+};
+
+function lenDauTrang() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+// ======================================
+// BÀI 6: THANH TOÁN VÀ CẢI THIỆN UX
+// ======================================
+
+// Mở form thanh toán
+function moThanhToan() {
+
+    if (cart.length === 0) {
+
+        hienThiThongBao("Giỏ hàng đang trống!");
+
+        return;
+
+    }
+
+    let form = document.getElementById("checkoutForm");
+
+    if (form.style.display === "block") {
+
+        form.style.display = "none";
+
+    } else {
+
+        form.style.display = "block";
+
+    }
+
+}
+
+
+// Xác nhận thanh toán
+function xacNhanThanhToan() {
+
+    let ten = document.getElementById("tenKhachHang").value.trim();
+
+    let sdt = document.getElementById("soDienThoai").value.trim();
+
+    let diaChi = document.getElementById("diaChi").value.trim();
+
+    // Kiểm tra tên
+    if (ten === "") {
+
+        alert("Vui lòng nhập họ và tên!");
+
+        return;
+
+    }
+
+    // Kiểm tra số điện thoại
+    if (!/^0[0-9]{9}$/.test(sdt)) {
+
+        alert("Số điện thoại phải có 10 chữ số và bắt đầu bằng số 0!");
+
+        return;
+
+    }
+
+    // Kiểm tra địa chỉ
+    if (diaChi === "") {
+
+        alert("Vui lòng nhập địa chỉ giao hàng!");
+
+        return;
+
+    }
+
+    // Tính tổng tiền
+    let tong = 0;
+
+    cart.forEach(function(item) {
+
+        tong += item.price * item.quantity;
+
+    });
+
+    alert(
+
+        "THANH TOÁN THÀNH CÔNG!\n\n" +
+
+        "Khách hàng: " + ten + "\n" +
+
+        "Số điện thoại: " + sdt + "\n" +
+
+        "Địa chỉ: " + diaChi + "\n" +
+
+        "Tổng tiền: " + tong.toLocaleString("vi-VN") + "đ"
+
+    );
+
+    // Xóa giỏ hàng
+    cart = [];
+
+    hienThiGioHang();
+
+    // Đóng form
+    document.getElementById("checkoutForm").style.display = "none";
+
+    // Xóa thông tin nhập
+    document.getElementById("tenKhachHang").value = "";
+
+    document.getElementById("soDienThoai").value = "";
+
+    document.getElementById("diaChi").value = "";
+
+}
+
+
+// ======================================
+// KHỞI CHẠY WEBSITE
+// ======================================
+
+hienThiSanPham();
+
+hienThiGioHang();
+
+</script>
+
+</body>
+</html>
